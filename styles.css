@@ -1,0 +1,71 @@
+html {
+  background-color: #fffaf5;
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse at 18% 28%, rgba(251, 146, 60, 0.22), transparent 34%),
+    radial-gradient(ellipse at 78% 24%, rgba(192, 132, 252, 0.2), transparent 32%),
+    radial-gradient(ellipse at 58% 78%, rgba(45, 212, 191, 0.16), transparent 35%);
+  background-size: 160% 160%;
+  opacity: 0.9;
+}
+
+#about {
+  background:
+    radial-gradient(circle at 82% 48%, rgba(251, 146, 60, 0.15), transparent 20rem),
+    radial-gradient(circle at 68% 20%, rgba(192, 132, 252, 0.16), transparent 18rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 247, 237, 0.86));
+}
+
+#about h1 {
+  background-image: linear-gradient(100deg, #1e293b 10%, #ea580c 65%, #9333ea);
+}
+
+#skills,
+#learning {
+  background:
+    radial-gradient(ellipse at 12% 35%, rgba(45, 212, 191, 0.08), transparent 30rem),
+    linear-gradient(180deg, rgba(255, 250, 245, 0.38), rgba(255, 255, 255, 0.24));
+}
+
+#projects {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(251, 146, 60, 0.18), transparent 20rem),
+    radial-gradient(circle at 85% 82%, rgba(192, 132, 252, 0.18), transparent 24rem),
+    linear-gradient(135deg, #fff7ed 0%, #faf5ff 55%, #f0fdfa 100%);
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.project-card::before {
+  background: linear-gradient(90deg, #f97316, #a855f7, #14b8a6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: warm-aurora-drift 28s ease-in-out infinite alternate;
+  }
+
+  @keyframes warm-aurora-drift {
+    0% {
+      background-position: 0% 20%;
+    }
+
+    50% {
+      background-position: 100% 65%;
+    }
+
+    100% {
+      background-position: 25% 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
