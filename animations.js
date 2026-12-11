@@ -1,25 +1,51 @@
 (function () {
-  // 0. Preloader / Loading Screen
+  // 0. Preloader / Sakuga Loading Screen
   const pageLoader = document.getElementById('page-loader');
+  const sakugaProgress = document.getElementById('sakuga-loader-progress');
   if (pageLoader) {
-    const startTime = Date.now();
-    const minDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 150 : 650;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function hideLoader() {
+    function dismissLoader() {
       if (pageLoader.classList.contains('is-loaded')) return;
-      const elapsed = Date.now() - startTime;
-      const remaining = Math.max(0, minDuration - elapsed);
+      if (sakugaProgress && sakugaProgress.parentNode) {
+        sakugaProgress.remove();
+      }
+      pageLoader.classList.add('is-loaded');
       setTimeout(function () {
-        pageLoader.classList.add('is-loaded');
-      }, remaining);
+        if (pageLoader.parentNode) {
+          pageLoader.remove();
+        }
+      }, 450);
     }
 
-    if (document.readyState === 'complete') {
-      hideLoader();
+    if (reduceMotion || !sakugaProgress || !window.customElements) {
+      setTimeout(dismissLoader, 150);
     } else {
-      window.addEventListener('load', hideLoader);
-      // Safety fallback in case an external asset is slow
-      setTimeout(hideLoader, 2000);
+      let completed = false;
+      sakugaProgress.addEventListener('sakuga:done', function () {
+        if (completed) return;
+        completed = true;
+        setTimeout(dismissLoader, 450);
+      });
+
+      window.customElements.whenDefined('sakuga-progress').then(function () {
+        if (typeof sakugaProgress.set === 'function') {
+          sakugaProgress.set(0.35);
+          const finishProgress = function () {
+            setTimeout(function () {
+              sakugaProgress.set(1);
+            }, 140);
+          };
+          if (document.readyState === 'complete') {
+            finishProgress();
+          } else {
+            window.addEventListener('load', finishProgress, { once: true });
+          }
+        }
+      });
+
+      // Safety fallback so the loader never gets stuck
+      setTimeout(dismissLoader, 3400);
     }
   }
 
@@ -29,12 +55,13 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // 2. Dark / Light theme toggle with screen reveal animation
+  // 2. Dark / Light theme toggle with Ink-Bleed / Symbiote screen animation
   function applyThemeChange() {
     const isDark = document.documentElement.classList.toggle('dark');
     try {
       localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
     } catch (e) {}
+    return isDark;
   }
 
   function toggleTheme(event) {
@@ -44,17 +71,25 @@
       return;
     }
 
-    // Use View Transitions API for a smooth circular screen ripple from the toggle button
-    if (typeof document.startViewTransition === 'function') {
-      const btn = event && event.currentTarget ? event.currentTarget : null;
-      const rect = btn ? btn.getBoundingClientRect() : null;
-      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-      const y = rect ? rect.top + rect.height / 2 : 0;
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-      );
+    const btn = event && event.currentTarget ? event.currentTarget : null;
+    const rect = btn ? btn.getBoundingClientRect() : null;
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const y = rect ? rect.top + rect.height / 2 : 0;
+    const willBeDark = !document.documentElement.classList.contains('dark');
 
+    // Primary: Codemure WebGL2 Ink-Bleed shader transition
+    if (typeof window.playInkBleedThemeTransition === 'function') {
+      const started = window.playInkBleedThemeTransition(x, y, willBeDark, applyThemeChange);
+      if (started) return;
+    }
+
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    // Fallback: View Transitions API circular reveal
+    if (typeof document.startViewTransition === 'function') {
       const transition = document.startViewTransition(applyThemeChange);
       transition.ready.then(function () {
         document.documentElement.animate(
@@ -65,7 +100,7 @@
             ]
           },
           {
-            duration: 500,
+            duration: 580,
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             pseudoElement: '::view-transition-new(root)'
           }
@@ -385,53 +420,44 @@
     if (e.key === 'Escape') closeModal();
   });
 
-  // 8. Copy email & toast
-  const copyBtn = document.getElementById('copy-email-btn');
-  const toast = document.getElementById('copy-toast');
+  // 8. Sakuga VFX Hero CTA, Copy Pill & Toast
   const emailAddress = 'Vasasnthayyappan2002@gmail.com';
-  let toastTimeout;
-
-  function showToast() {
-    if (!toast) return;
-    toast.classList.remove('hidden');
-    toast.classList.add('flex');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(function () {
-      toast.classList.add('hidden');
-      toast.classList.remove('flex');
-    }, 2500);
+  const heroExploreBtn = document.getElementById('hero-explore-btn');
+  if (heroExploreBtn) {
+    heroExploreBtn.addEventListener('click', function () {
+      const projectsEl = document.getElementById('projects');
+      if (!projectsEl) return;
+      setTimeout(function () {
+        if (lenis) {
+          lenis.scrollTo(projectsEl, { offset: -68, duration: 1.1 });
+        } else {
+          projectsEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 220);
+    });
   }
 
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = emailAddress;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'absolute';
-      tempInput.style.left = '-9999px';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        copyBtn.textContent = 'Copied!';
-        showToast();
-        setTimeout(function () {
-          copyBtn.textContent = 'Copy';
-        }, 2000);
-      } catch (err) {
-        console.error('Failed to copy email:', err);
+  const sakugaCopyEl = document.getElementById('sakuga-copy-email');
+  const sakugaToastEl = document.getElementById('sakuga-toast');
+  if (sakugaCopyEl && sakugaToastEl) {
+    sakugaCopyEl.addEventListener('copy', function () {
+      if (typeof sakugaToastEl.show === 'function') {
+        sakugaToastEl.show('Email copied to clipboard!');
       }
-      document.body.removeChild(tempInput);
     });
   }
 
   // 9. Quick contact mailto composer
   const contactForm = document.getElementById('quick-contact-form');
+  const contactSubmitBtn = document.getElementById('contact-submit-btn');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       const subject = document.getElementById('contact-subject').value.trim();
       const message = document.getElementById('contact-message').value.trim();
+      if (contactSubmitBtn && typeof contactSubmitBtn.done === 'function') {
+        contactSubmitBtn.done();
+      }
       const mailtoUrl =
         'mailto:' +
         emailAddress +
@@ -439,7 +465,9 @@
         encodeURIComponent(subject) +
         '&body=' +
         encodeURIComponent(message);
-      window.location.href = mailtoUrl;
+      setTimeout(function () {
+        window.location.href = mailtoUrl;
+      }, 320);
     });
   }
 
@@ -470,4 +498,55 @@
     item.style.setProperty('--reveal-delay', (index % 3) * 65 + 'ms');
     revealObserver.observe(item);
   });
+
+  // 11. Interactive Card Spotlight Glow, Magnetic CTAs & Blueprint Telemetry
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer) {
+    document.querySelectorAll('.glass-card, .project-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--spot-x', x.toFixed(1) + '%');
+        card.style.setProperty('--spot-y', y.toFixed(1) + '%');
+      }, { passive: true });
+    });
+
+    document.querySelectorAll('.magnetic-btn').forEach(function (btn) {
+      btn.addEventListener('pointermove', function (e) {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+      });
+      btn.addEventListener('pointerleave', function () {
+        btn.style.transform = '';
+      });
+    });
+
+    const heroSection = document.getElementById('about');
+    const coordsEl = document.getElementById('blueprint-coords');
+    if (heroSection && coordsEl) {
+      heroSection.addEventListener('pointermove', function (e) {
+        const rect = heroSection.getBoundingClientRect();
+        const x = String(Math.max(0, Math.round(e.clientX - rect.left))).padStart(3, '0');
+        const y = String(Math.max(0, Math.round(e.clientY - rect.top))).padStart(3, '0');
+        coordsEl.textContent = 'XY: ' + x + ', ' + y;
+      }, { passive: true });
+    }
+  }
+
+  // 12. Sakura Rain (neetikapaliwal98/sakura-rain)
+  if (typeof window.SakuraRain === 'function') {
+    new window.SakuraRain({
+      count: 45,
+      speed: 0.75,
+      wind: 0.25,
+      size: [12, 22],
+      opacity: [0.45, 0.85],
+      zIndex: 35,
+      interactive: true,
+      respectReducedMotion: true
+    });
+  }
 })();

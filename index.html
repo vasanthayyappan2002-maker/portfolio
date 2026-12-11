@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vasanth Ayappan | Aspiring .NET &amp; SQL Developer</title>
+  <title>Vasanth Ayappan | .NET &amp; SQL Developer</title>
   <meta name="description" content="Portfolio of Vasanth Ayappan, an aspiring .NET & SQL Developer in Chennai, India building web applications with ASP.NET MVC 5, C#, SQL Server, and jQuery/AJAX." />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind Configuration -->
   <script>
@@ -21,18 +21,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              900: '#1e3a8a',
-            }
           }
         }
       }
@@ -53,28 +44,30 @@
 
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://unpkg.com/sakura-rain" defer></script>
+  <script src="./sakuga-vfx/button.js" defer></script>
+  <script src="./sakuga-vfx/copy.js" defer></script>
+  <script src="./sakuga-vfx/toast.js" defer></script>
+  <script src="./sakuga-vfx/progress.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="./ink-bleed.js" defer></script>
   <script src="animations.js" defer></script>
 </head>
-<body class="font-sans antialiased selection:bg-blue-600 selection:text-white">
+<body class="font-sans antialiased selection:bg-[#e11d48] selection:text-white">
 
-  <!-- Loading Screen -->
+  <!-- Codemure Ink-Bleed Theme Transition Canvas -->
+  <canvas id="symbiote-canvas" class="fixed inset-0 pointer-events-none z-[10000] hidden" aria-hidden="true"></canvas>
+
+  <!-- Loading Screen (Sakuga Progress) -->
   <div id="page-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
-    <div class="flex flex-col items-center gap-5 px-6 text-center">
-      <div class="relative flex items-center justify-center w-20 h-20">
-        <div class="loader-ring absolute inset-0 rounded-2xl border-2 border-blue-600/25 dark:border-blue-400/25 border-t-blue-600 dark:border-t-blue-400"></div>
-        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-mono font-bold text-xl flex items-center justify-center shadow-lg shadow-blue-600/25">
-          VA
-        </div>
+    <div class="flex flex-col items-center gap-4 px-6 text-center">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#e11d48] to-[#7c3aed] text-white font-mono font-bold text-xl flex items-center justify-center shadow-lg">
+        VA
       </div>
-
-      <div class="space-y-2">
-        <p class="font-mono text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 tracking-wide">
-          Initializing <span class="text-blue-600 dark:text-blue-400">Vasanth.Portfolio</span>...
-        </p>
-        <div class="w-48 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mx-auto">
-          <div class="loader-bar-fill h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400"></div>
-        </div>
-      </div>
+      <p class="font-mono text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 tracking-wide">
+        Initializing <span class="text-[#e11d48] dark:text-[#fb7185]">Vasanth.Portfolio</span>...
+      </p>
+      <sakuga-progress id="sakuga-loader-progress" label="Loading Vasanth Portfolio" done-label="Ready ✓"></sakuga-progress>
     </div>
   </div>
 
@@ -84,24 +77,24 @@
   <!-- Floating Cinematic Chapter Rail (Desktop xl+) -->
   <nav id="chapter-rail" aria-label="Section progress" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3">
     <a href="#about" class="chapter-dot is-active group flex items-center gap-2.5" data-section="about">
-      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">01 About</span>
-      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-slate-400/50 dark:bg-slate-600 transition-all"></span>
+      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/95 dark:bg-[#151021]/95 text-slate-700 dark:text-slate-200 border border-[var(--border-subtle)] shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">01 Profile</span>
+      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-rose-300/60 dark:bg-slate-600 transition-all"></span>
     </a>
     <a href="#skills" class="chapter-dot group flex items-center gap-2.5" data-section="skills">
-      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">02 Skills</span>
-      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-slate-400/50 dark:bg-slate-600 transition-all"></span>
+      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/95 dark:bg-[#151021]/95 text-slate-700 dark:text-slate-200 border border-[var(--border-subtle)] shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">02 Stack</span>
+      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-rose-300/60 dark:bg-slate-600 transition-all"></span>
     </a>
     <a href="#projects" class="chapter-dot group flex items-center gap-2.5" data-section="projects">
-      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">03 Projects</span>
-      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-slate-400/50 dark:bg-slate-600 transition-all"></span>
+      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/95 dark:bg-[#151021]/95 text-slate-700 dark:text-slate-200 border border-[var(--border-subtle)] shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">03 Work</span>
+      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-rose-300/60 dark:bg-slate-600 transition-all"></span>
     </a>
     <a href="#learning" class="chapter-dot group flex items-center gap-2.5" data-section="learning">
-      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">04 Learning</span>
-      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-slate-400/50 dark:bg-slate-600 transition-all"></span>
+      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/95 dark:bg-[#151021]/95 text-slate-700 dark:text-slate-200 border border-[var(--border-subtle)] shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">04 Growth</span>
+      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-rose-300/60 dark:bg-slate-600 transition-all"></span>
     </a>
     <a href="#contact" class="chapter-dot group flex items-center gap-2.5" data-section="contact">
-      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">05 Contact</span>
-      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-slate-400/50 dark:bg-slate-600 transition-all"></span>
+      <span class="chapter-label text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white/95 dark:bg-[#151021]/95 text-slate-700 dark:text-slate-200 border border-[var(--border-subtle)] shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">05 Contact</span>
+      <span class="chapter-pip w-2.5 h-2.5 rounded-full bg-rose-300/60 dark:bg-slate-600 transition-all"></span>
     </a>
   </nav>
 
@@ -110,55 +103,62 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Brand / Logo -->
-        <a href="#about" class="flex items-center gap-2.5 group focus:outline-none">
-          <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
+        <a href="#about" class="flex items-center gap-3 group focus:outline-none">
+          <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#e11d48] to-[#7c3aed] text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
             VA
           </span>
-          <span class="font-bold text-slate-900 dark:text-slate-100 tracking-tight text-base sm:text-lg">
-            Vasanth Ayappan
-          </span>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-slate-900 dark:text-white tracking-tight text-base block">
+              Vasanth Ayappan
+            </span>
+            <span class="hidden sm:block font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              .NET &amp; SQL Developer
+            </span>
+          </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a href="#about" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
-          <a href="#skills" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Skills</a>
-          <a href="#projects" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a>
-          <a href="#learning" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Learning</a>
+          <a href="#about" class="nav-link hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors">Profile</a>
+          <a href="#skills" class="nav-link hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors">Stack</a>
+          <a href="#projects" class="nav-link hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors">Work</a>
+          <a href="#learning" class="nav-link hover:text-[#e11d48] dark:hover:text-[#fb7185] transition-colors">Growth</a>
 
-          <!-- Theme Toggle -->
-          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-mono font-semibold transition-colors shadow-sm">
-            <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <!-- Theme Toggle Button -->
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="theme-pill group inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-[#1b142b] border border-[var(--border-strong)] text-slate-800 dark:text-slate-100 hover:border-[#e11d48] dark:hover:border-[#fb7185] text-xs font-mono font-semibold transition-all shadow-sm">
+            <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden text-[#e11d48]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
             <span class="hidden dark:inline">Light</span>
             <span class="inline dark:hidden">Dark</span>
           </button>
 
-          <a href="#contact" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors shadow-sm">
+          <a href="#contact" class="magnetic-btn px-4 py-2 rounded-lg bg-gradient-to-r from-[#e11d48] to-[#9333ea] hover:opacity-95 text-white font-semibold transition-all shadow-sm">
             Get in Touch
           </a>
         </nav>
 
         <!-- Mobile Controls -->
         <div class="flex items-center gap-2 md:hidden">
-          <a href="#contact" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-colors">
+          <a href="#contact" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#e11d48] to-[#9333ea] text-white text-xs font-semibold shadow-sm transition-opacity">
             Contact
           </a>
 
-          <button id="theme-toggle-mobile" type="button" aria-label="Toggle dark mode" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 shadow-sm">
-            <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="theme-toggle-mobile" type="button" aria-label="Toggle dark mode" class="theme-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1b142b] border border-[var(--border-strong)] text-slate-800 dark:text-slate-100 text-[11px] font-mono font-semibold shadow-sm">
+            <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <svg class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 block dark:hidden text-[#e11d48]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
+            <span class="hidden dark:inline">Light</span>
+            <span class="inline dark:hidden">Dark</span>
           </button>
 
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="p-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-rose-100/50 dark:hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#e11d48]">
             <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -171,111 +171,97 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1 shadow-lg">
-      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600">About</a>
-      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600">Skills</a>
-      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600">Projects</a>
-      <a href="#learning" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600">Learning</a>
-      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-blue-950/50">Get in Touch</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#151021] border-b border-[var(--border-subtle)] px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-white/5">Profile</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-white/5">Stack</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-white/5">Work</a>
+      <a href="#learning" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-white/5">Growth</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-[#e11d48] dark:text-[#fb7185] bg-rose-50 dark:bg-rose-950/40">Get in Touch</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero / About Section -->
-    <section id="about" class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70 dark:border-slate-800/80">
+    <!-- 01 / Hero Section -->
+    <section id="about" class="pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-[var(--border-subtle)]">
       <div class="max-w-6xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <!-- Left Column: Intro & CTAs -->
+          <!-- Left Column: Editorial Intro -->
           <div class="lg:col-span-7">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 border border-blue-200/80 dark:border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-medium mb-6 shadow-sm">
-              <span>Hi, I'm Vasanth</span>
-              <span class="text-blue-300 dark:text-slate-600">•</span>
-              <span class="inline-flex items-center gap-1.5 font-mono text-blue-800 dark:text-blue-200">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                Open to .NET &amp; SQL Roles
-              </span>
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#151021] border border-[var(--border-subtle)] text-xs font-mono font-medium mb-6 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-[#e11d48] animate-pulse"></span>
+              <span class="text-slate-800 dark:text-slate-200">Chennai, India</span>
+              <span class="text-rose-200 dark:text-slate-700">/</span>
+              <span class="text-[#e11d48] dark:text-[#fb7185]">Open to .NET &amp; SQL Roles</span>
             </div>
 
-            <h1 class="hero-gradient-text text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-4">
-              Vasanth Ayappan
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.06] text-slate-900 dark:text-white mb-5">
+              Building reliable <span class="hero-display-accent">.NET &amp; SQL</span> systems that make sense.
             </h1>
 
-            <p class="text-lg sm:text-xl font-semibold text-blue-600 dark:text-blue-400 mb-5">
-              Aspiring .NET &amp; SQL Developer &nbsp;|&nbsp; Chennai, India
-            </p>
-
             <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-2xl">
-              I'm a developer in Chennai, India, learning to build database-driven web applications with the Microsoft stack. I like understanding <span class="text-slate-900 dark:text-white font-semibold underline decoration-blue-500/60 decoration-2 underline-offset-4">why code works</span>, not just making it run.
+              I'm <strong class="text-slate-900 dark:text-white font-semibold">Vasanth Ayappan</strong>, an aspiring developer learning to build database-driven web applications with the Microsoft stack. I care about understanding <span class="text-slate-900 dark:text-white font-semibold underline decoration-[#e11d48] decoration-2 underline-offset-4">why code works</span>, not just making it run.
             </p>
 
             <!-- Action Buttons -->
             <div class="flex flex-wrap items-center gap-3.5 mb-10">
-              <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm sm:text-base shadow-md shadow-blue-600/20 hover:bg-blue-700 hover:-translate-y-0.5 transition-all">
-                <span>Explore Projects</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </a>
+              <sakuga-button id="hero-explore-btn">Explore Selected Work</sakuga-button>
 
-              <a href="https://github.com/vasanthayyappan2002-maker" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 shadow-sm hover:border-slate-400 dark:hover:border-slate-500 hover:-translate-y-0.5 transition-all">
+              <a href="https://github.com/vasanthayyappan2002-maker" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-[#151021] text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-[var(--border-strong)] shadow-sm hover:border-[#e11d48] hover:-translate-y-0.5 transition-all">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
                 </svg>
                 <span>GitHub</span>
               </a>
 
-              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 shadow-sm hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 hover:-translate-y-0.5 transition-all">
-                <svg class="w-5 h-5 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-[#151021] text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-[var(--border-strong)] shadow-sm hover:border-[#7c3aed] hover:text-[#7c3aed] dark:hover:text-[#a78bfa] hover:-translate-y-0.5 transition-all">
                 <span>Contact</span>
               </a>
             </div>
 
-            <!-- Quick Highlights Strip -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg">
-              <div class="glass-card rounded-xl px-3.5 py-3">
-                <p class="font-mono text-lg sm:text-xl font-bold text-slate-900 dark:text-white">6+</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Projects Built</p>
+            <!-- Metrics Strip -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg pt-4 border-t border-[var(--border-subtle)]">
+              <div>
+                <p class="font-display text-2xl font-bold text-slate-900 dark:text-white">06</p>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Projects</p>
               </div>
-              <div class="glass-card rounded-xl px-3.5 py-3">
-                <p class="font-mono text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400">.NET</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">MVC 5 &amp; ADO.NET</p>
+              <div>
+                <p class="font-display text-2xl font-bold text-[#e11d48] dark:text-[#fb7185]">.NET</p>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">MVC 5 &amp; ADO</p>
               </div>
-              <div class="glass-card rounded-xl px-3.5 py-3">
-                <p class="font-mono text-lg sm:text-xl font-bold text-indigo-600 dark:text-indigo-400">SQL</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Stored Procs &amp; 3NF</p>
+              <div>
+                <p class="font-display text-2xl font-bold text-[#7c3aed] dark:text-[#a78bfa]">SQL</p>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Procs &amp; 3NF</p>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Interactive Developer Code Window -->
+          <!-- Right Column: Interactive System Blueprint Card -->
           <div class="lg:col-span-5">
-            <div class="rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden">
+            <div class="rounded-2xl bg-[#120d1d] border border-rose-500/20 shadow-2xl overflow-hidden">
               <!-- Window Header -->
-              <div class="flex items-center justify-between px-4 py-3 bg-slate-800/90 border-b border-slate-700/80">
+              <div class="flex items-center justify-between px-4 py-3 bg-[#1a1329] border-b border-rose-500/15">
                 <div class="flex items-center gap-1.5">
-                  <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
-                  <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
-                  <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400/90"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-300/90"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/90"></span>
                 </div>
-                <div class="flex items-center gap-1.5" role="tablist" aria-label="Developer profile code tabs">
+                <div class="flex items-center gap-1" role="tablist" aria-label="Developer profile code tabs">
                   <button type="button" class="code-tab is-active px-2.5 py-1 rounded-md border border-transparent font-mono text-xs text-slate-300 hover:text-white transition-colors" data-tab="cs">Profile.cs</button>
-                  <button type="button" class="code-tab px-2.5 py-1 rounded-md border border-transparent font-mono text-xs text-slate-300 hover:text-white transition-colors" data-tab="sql">Queries.sql</button>
+                  <button type="button" class="code-tab px-2.5 py-1 rounded-md border border-transparent font-mono text-xs text-slate-300 hover:text-white transition-colors" data-tab="sql">Schema.sql</button>
                   <button type="button" class="code-tab px-2.5 py-1 rounded-md border border-transparent font-mono text-xs text-slate-300 hover:text-white transition-colors" data-tab="json">Focus.json</button>
                 </div>
               </div>
 
               <!-- Code Body -->
-              <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-200 overflow-x-auto min-h-[250px]">
-                <pre id="code-panel-cs" class="code-panel"><span class="text-purple-400">public class</span> <span class="text-amber-300">Developer</span>
+              <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-200 overflow-x-auto min-h-[255px]">
+                <pre id="code-panel-cs" class="code-panel"><span class="text-pink-400">public class</span> <span class="text-amber-300">Developer</span>
 {
-    <span class="text-purple-400">public string</span> Name =&gt; <span class="text-emerald-300">"Vasanth Ayappan"</span>;
-    <span class="text-purple-400">public string</span> Role =&gt; <span class="text-emerald-300">".NET &amp; SQL Developer"</span>;
-    <span class="text-purple-400">public string</span> Location =&gt; <span class="text-emerald-300">"Chennai, India"</span>;
+    <span class="text-pink-400">public string</span> Name =&gt; <span class="text-emerald-300">"Vasanth Ayappan"</span>;
+    <span class="text-pink-400">public string</span> Role =&gt; <span class="text-emerald-300">".NET &amp; SQL Developer"</span>;
+    <span class="text-pink-400">public string</span> City =&gt; <span class="text-emerald-300">"Chennai, India"</span>;
 
-    <span class="text-purple-400">public string[]</span> CoreStack =&gt;
+    <span class="text-pink-400">public string[]</span> CoreStack =&gt;
     {
         <span class="text-emerald-300">"ASP.NET MVC 5"</span>, <span class="text-emerald-300">"C#"</span>,
         <span class="text-emerald-300">"SQL Server"</span>, <span class="text-emerald-300">"ADO.NET"</span>,
@@ -283,29 +269,36 @@
     };
 }</pre>
 
-                <pre id="code-panel-sql" class="code-panel hidden"><span class="text-slate-400">-- Clean, normalized &amp; report-ready</span>
-<span class="text-purple-400">CREATE PROCEDURE</span> <span class="text-amber-300">dbo.GetProjectFocus</span>
-<span class="text-purple-400">AS</span>
-<span class="text-purple-400">BEGIN</span>
-    <span class="text-purple-400">SELECT</span>
+                <pre id="code-panel-sql" class="code-panel hidden"><span class="text-slate-400">-- Normalized &amp; report-ready data layer</span>
+<span class="text-pink-400">CREATE PROCEDURE</span> <span class="text-amber-300">dbo.GetProjectFocus</span>
+<span class="text-pink-400">AS</span>
+<span class="text-pink-400">BEGIN</span>
+    <span class="text-pink-400">SELECT</span>
         Architecture = <span class="text-emerald-300">'Repository Pattern'</span>,
         SchemaDesign = <span class="text-emerald-300">'3NF Normalization'</span>,
         QueryStyle   = <span class="text-emerald-300">'Stored Procedures'</span>,
         Frontend     = <span class="text-emerald-300">'AJAX Partial Updates'</span>;
-<span class="text-purple-400">END</span>;</pre>
+<span class="text-pink-400">END</span>;</pre>
 
                 <pre id="code-panel-json" class="code-panel hidden">{
-  <span class="text-sky-300">"mindset"</span>: <span class="text-emerald-300">"Understand why code works"</span>,
-  <span class="text-sky-300">"currentlyBuilding"</span>: [
+  <span class="text-rose-300">"mindset"</span>: <span class="text-emerald-300">"Understand why code works"</span>,
+  <span class="text-rose-300">"currentlyBuilding"</span>: [
     <span class="text-emerald-300">"Vendor Stock Mobile App (Expo)"</span>,
     <span class="text-emerald-300">"Clean ADO.NET Data Layers"</span>
   ],
-  <span class="text-sky-300">"openTo"</span>: [
+  <span class="text-rose-300">"openTo"</span>: [
     <span class="text-emerald-300">"Entry-level .NET Roles"</span>,
     <span class="text-emerald-300">"SQL &amp; Backend Internships"</span>
   ]
 }</pre>
               </div>
+
+              <!-- Blueprint Footer Bar -->
+              <div class="px-4 py-2.5 bg-[#1a1329] border-t border-rose-500/15 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>STACK: MICROSOFT .NET</span>
+                <span id="blueprint-coords" class="hidden sm:inline text-slate-500">XY: 000, 000</span>
+                <span class="text-rose-300">● READY</span>
+              </div>
             </div>
           </div>
 
@@ -313,101 +306,137 @@
       </div>
     </section>
 
-    <!-- Technical Skills Section -->
-    <section id="skills" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+    <!-- Tech Ticker Strip -->
+    <div class="marquee-wrap py-3.5 select-none" aria-hidden="true">
+      <div class="marquee-track font-mono text-xs uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+        <span class="px-6">ASP.NET MVC 5</span><span class="text-[#e11d48]">•</span>
+        <span class="px-6">C# &amp; OOP</span><span class="text-[#7c3aed]">•</span>
+        <span class="px-6">SQL SERVER</span><span class="text-[#e11d48]">•</span>
+        <span class="px-6">ADO.NET</span><span class="text-[#7c3aed]">•</span>
+        <span class="px-6">STORED PROCEDURES</span><span class="text-[#e11d48]">•</span>
+        <span class="px-6">3NF NORMALIZATION</span><span class="text-[#7c3aed]">•</span>
+        <span class="px-6">REPOSITORY PATTERN</span><span class="text-[#e11d48]">•</span>
+        <span class="px-6">JQUERY / AJAX</span><span class="text-[#7c3aed]">•</span>
+        <span class="px-6">ASP.NET MVC 5</span><span class="text-[#e11d48]">•</span>
+        <span class="px-6">C# &amp; OOP</span><span class="text-[#7c3aed]">•</span>
+        <span class="px-6">SQL SERVER</span><span class="text-[#e11d48]">•</span>
+        <span class="px-6">ADO.NET</span><span class="text-[#7c3aed]">•</span>
+        <span class="px-6">STORED PROCEDURES</span><span class="text-[#e11d48]">•</span>
+        <span class="px-6">3NF NORMALIZATION</span><span class="text-[#7c3aed]">•</span>
+        <span class="px-6">REPOSITORY PATTERN</span><span class="text-[#e11d48]">•</span>
+        <span class="px-6">JQUERY / AJAX</span><span class="text-[#7c3aed]">•</span>
+      </div>
+    </div>
+
+    <!-- 02 / Technical Stack Bento -->
+    <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
-        <div class="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
           <div>
-            <p class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Tech Stack &amp; Foundations</p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">What I'm Working With</h2>
-            <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">Core technologies, frameworks, and architectural patterns I use to build database-driven web applications.</p>
+            <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[#e11d48] dark:text-[#fb7185] mb-2">02 / Capabilities</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Technical Stack</h2>
           </div>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-md">
+            Core technologies, frameworks, and architectural patterns I use to build database-driven web applications.
+          </p>
         </div>
 
-        <!-- 2x2 Bento Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Asymmetric Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
 
-          <!-- Category 1: Languages & Web -->
-          <div class="glass-card rounded-2xl p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
+          <!-- A: Frameworks & Data (Wide) -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 md:col-span-7">
+            <div class="flex items-start justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-[#e11d48] dark:text-[#fb7185] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Frameworks &amp; Data</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Microsoft web &amp; database stack</p>
+                </div>
               </div>
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Languages &amp; Web</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Backend logic &amp; dynamic UI</p>
-              </div>
+              <span class="font-mono text-xs text-slate-400">A</span>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">C#</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">SQL</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">HTML</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">jQuery</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">AJAX</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-[#e11d48] dark:text-rose-200 border border-rose-200/80 dark:border-rose-800/70 font-mono text-xs sm:text-sm font-medium">ASP.NET MVC 5</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-[#e11d48] dark:text-rose-200 border border-rose-200/80 dark:border-rose-800/70 font-mono text-xs sm:text-sm font-medium">Razor</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-[#e11d48] dark:text-rose-200 border border-rose-200/80 dark:border-rose-800/70 font-mono text-xs sm:text-sm font-medium">ADO.NET</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-[#e11d48] dark:text-rose-200 border border-rose-200/80 dark:border-rose-800/70 font-mono text-xs sm:text-sm font-medium">SQL Server</span>
             </div>
           </div>
 
-          <!-- Category 2: Frameworks & Data -->
-          <div class="glass-card rounded-2xl p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
-                </svg>
+          <!-- B: Languages & Web -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 md:col-span-5">
+            <div class="flex items-start justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-[#7c3aed] dark:text-[#a78bfa] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Languages &amp; Web</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Backend &amp; interactive UI</p>
+                </div>
               </div>
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Frameworks &amp; Data</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Microsoft web &amp; database stack</p>
-              </div>
+              <span class="font-mono text-xs text-slate-400">B</span>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-blue-50/80 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 border border-blue-200/80 dark:border-blue-800 font-mono text-xs sm:text-sm font-medium">ASP.NET MVC 5</span>
-              <span class="px-3 py-1.5 rounded-lg bg-blue-50/80 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 border border-blue-200/80 dark:border-blue-800 font-mono text-xs sm:text-sm font-medium">Razor</span>
-              <span class="px-3 py-1.5 rounded-lg bg-blue-50/80 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 border border-blue-200/80 dark:border-blue-800 font-mono text-xs sm:text-sm font-medium">ADO.NET</span>
-              <span class="px-3 py-1.5 rounded-lg bg-blue-50/80 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 border border-blue-200/80 dark:border-blue-800 font-mono text-xs sm:text-sm font-medium">SQL Server</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">C#</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">SQL</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">HTML</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">jQuery</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">AJAX</span>
             </div>
           </div>
 
-          <!-- Category 3: Core Concepts -->
-          <div class="glass-card rounded-2xl p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                </svg>
+          <!-- C: Core Concepts (Wide) -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 md:col-span-7">
+            <div class="flex items-start justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Core Concepts</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Clean architecture &amp; relational modeling</p>
+                </div>
               </div>
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Core Concepts</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Clean architecture &amp; relational design</p>
-              </div>
+              <span class="font-mono text-xs text-slate-400">C</span>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">OOP</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">Collections &amp; LINQ</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">Stored Procedures</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">Normalization (3NF)</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">Repository Pattern</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">OOP</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">Collections &amp; LINQ</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">Stored Procedures</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">Normalization (3NF)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">Repository Pattern</span>
             </div>
           </div>
 
-          <!-- Category 4: Tools -->
-          <div class="glass-card rounded-2xl p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+          <!-- D: Tools & Workflow -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 md:col-span-5">
+            <div class="flex items-start justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Tools &amp; Workflow</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Version control &amp; collaboration</p>
+                </div>
               </div>
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Tools &amp; Workflow</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Version control &amp; collaboration</p>
-              </div>
+              <span class="font-mono text-xs text-slate-400">D</span>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">Git</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 font-mono text-xs sm:text-sm font-medium">GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">Git</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-xs sm:text-sm font-medium">GitHub</span>
             </div>
           </div>
 
@@ -415,54 +444,54 @@
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-slate-200/80 dark:border-slate-800">
+    <!-- 03 / Selected Projects Section -->
+    <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-y border-[var(--border-subtle)]">
       <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-[var(--border-subtle)] pb-6">
           <div>
-            <p class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Portfolio</p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Projects</h2>
-            <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base">A selection of personal, learning, and professional work. Click any project for details.</p>
+            <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[#e11d48] dark:text-[#fb7185] mb-2">03 / Selected Work</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Projects</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base">Personal, learning, and professional applications. Select any card for a closer look.</p>
           </div>
 
           <!-- Filter Pills -->
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn is-active px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 text-xs font-mono font-medium transition-all" data-filter="all">
+            <button type="button" class="filter-btn is-active px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-white dark:bg-[#151021] text-slate-700 dark:text-slate-200 text-xs font-mono font-medium transition-all" data-filter="all">
               All (6)
             </button>
-            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 text-xs font-mono font-medium transition-all" data-filter="professional">
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-white dark:bg-[#151021] text-slate-700 dark:text-slate-200 text-xs font-mono font-medium transition-all" data-filter="professional">
               Professional (2)
             </button>
-            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 text-xs font-mono font-medium transition-all" data-filter="personal">
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-white dark:bg-[#151021] text-slate-700 dark:text-slate-200 text-xs font-mono font-medium transition-all" data-filter="personal">
               Personal (3)
             </button>
-            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 text-xs font-mono font-medium transition-all" data-filter="in-progress">
+            <button type="button" class="filter-btn px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-white dark:bg-[#151021] text-slate-700 dark:text-slate-200 text-xs font-mono font-medium transition-all" data-filter="in-progress">
               In Progress (1)
             </button>
           </div>
         </div>
 
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
 
           <!-- Project 1 -->
-          <article class="project-card rounded-2xl p-6 flex flex-col justify-between" data-category="professional" data-project-id="ops-dashboard">
+          <article class="project-card lg:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between" data-category="professional" data-project-id="ops-dashboard">
             <div>
               <div class="flex items-center justify-between gap-3 mb-4">
-                <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold">Professional Work</span>
+                <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/70 text-[#e11d48] dark:text-rose-300 font-mono text-xs font-semibold">Professional Work</span>
                 <span class="text-xs font-mono text-slate-400">01</span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Operations Management Dashboard</h3>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Operations Management Dashboard</h3>
               <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 A dashboard with summary cards for recent operational counts and server-side filtering when a card is selected.
               </p>
             </div>
-            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <div class="mt-5 pt-4 border-t border-[var(--border-subtle)]">
               <div class="flex flex-wrap gap-1.5 mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">ASP.NET MVC</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">SQL Server</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">AJAX</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">ASP.NET MVC</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">SQL Server</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">AJAX</span>
               </div>
-              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-[#e11d48] dark:text-[#fb7185] hover:underline">
                 <span>View Details</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -472,25 +501,25 @@
           </article>
 
           <!-- Project 2 -->
-          <article class="project-card rounded-2xl p-6 flex flex-col justify-between" data-category="professional" data-project-id="vendor-onboarding">
+          <article class="project-card lg:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between" data-category="professional" data-project-id="vendor-onboarding">
             <div>
               <div class="flex items-center justify-between gap-3 mb-4">
-                <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold">Professional Work</span>
+                <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/70 text-[#e11d48] dark:text-rose-300 font-mono text-xs font-semibold">Professional Work</span>
                 <span class="text-xs font-mono text-slate-400">02</span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Vendor Onboarding and Invite</h3>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Vendor Onboarding and Invite</h3>
               <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 An invite-by-email workflow using signed links, duplicate-invite prevention, and vendor-specific authentication.
               </p>
             </div>
-            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <div class="mt-5 pt-4 border-t border-[var(--border-subtle)]">
               <div class="flex flex-wrap gap-1.5 mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">Node / Express</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">.NET</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">SQL Server</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">SendGrid</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">Node / Express</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">.NET</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">SQL Server</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">SendGrid</span>
               </div>
-              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-[#e11d48] dark:text-[#fb7185] hover:underline">
                 <span>View Details</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -500,25 +529,25 @@
           </article>
 
           <!-- Project 3 -->
-          <article class="project-card rounded-2xl p-6 flex flex-col justify-between" data-category="personal" data-project-id="movie-booking">
+          <article class="project-card lg:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between" data-category="personal" data-project-id="movie-booking">
             <div>
               <div class="flex items-center justify-between gap-3 mb-4">
-                <span class="px-3 py-1 rounded-full bg-blue-100/90 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-mono text-xs font-semibold">Personal / Learning</span>
+                <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950/70 text-[#7c3aed] dark:text-purple-300 font-mono text-xs font-semibold">Personal / Learning</span>
                 <span class="text-xs font-mono text-slate-400">03</span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Movie Ticket Booking System</h3>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Movie Ticket Booking System</h3>
               <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 A web application with database design, stored procedures, and a report dashboard using dependent dropdowns.
               </p>
             </div>
-            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <div class="mt-5 pt-4 border-t border-[var(--border-subtle)]">
               <div class="flex flex-wrap gap-1.5 mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">ASP.NET MVC 5</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">SQL Server</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">ADO.NET</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">jQuery / AJAX</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">ASP.NET MVC 5</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">SQL Server</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">ADO.NET</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">jQuery / AJAX</span>
               </div>
-              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-[#e11d48] dark:text-[#fb7185] hover:underline">
                 <span>View Details</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -528,23 +557,23 @@
           </article>
 
           <!-- Project 4 -->
-          <article class="project-card rounded-2xl p-6 flex flex-col justify-between" data-category="personal" data-project-id="daily-log">
+          <article class="project-card lg:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between" data-category="personal" data-project-id="daily-log">
             <div>
               <div class="flex items-center justify-between gap-3 mb-4">
                 <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-semibold">Personal / Learning</span>
                 <span class="text-xs font-mono text-slate-400">04</span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Internship Daily Log Automation</h3>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Internship Daily Log Automation</h3>
               <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 An automation that adds the next working day's row to a spreadsheet while skipping Sundays and the 2nd and 4th Saturdays.
               </p>
             </div>
-            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <div class="mt-5 pt-4 border-t border-[var(--border-subtle)]">
               <div class="flex flex-wrap gap-1.5 mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">Google Sheets</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">Apps Script</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">Google Sheets</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">Apps Script</span>
               </div>
-              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-[#e11d48] dark:text-[#fb7185] hover:underline">
                 <span>View Details</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -554,23 +583,23 @@
           </article>
 
           <!-- Project 5 -->
-          <article class="project-card rounded-2xl p-6 flex flex-col justify-between" data-category="personal" data-project-id="blouse-prompts">
+          <article class="project-card lg:col-span-6 rounded-2xl p-6 sm:p-7 flex flex-col justify-between" data-category="personal" data-project-id="blouse-prompts">
             <div>
               <div class="flex items-center justify-between gap-3 mb-4">
-                <span class="px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 font-mono text-xs font-semibold">Personal / Learning</span>
+                <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950/70 text-[#7c3aed] dark:text-purple-300 font-mono text-xs font-semibold">Personal / Learning</span>
                 <span class="text-xs font-mono text-slate-400">05</span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Blouse Neckline AI Image Prompts</h3>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Blouse Neckline AI Image Prompts</h3>
               <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Structured prompt templates generated from a fixed logic table covering front or back view, neckline style, depth, and width.
               </p>
             </div>
-            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <div class="mt-5 pt-4 border-t border-[var(--border-subtle)]">
               <div class="flex flex-wrap gap-1.5 mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">Gemini</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">Prompt Engineering</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">Gemini</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">Prompt Engineering</span>
               </div>
-              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-[#e11d48] dark:text-[#fb7185] hover:underline">
                 <span>View Details</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -580,24 +609,24 @@
           </article>
 
           <!-- Project 6 -->
-          <article class="project-card rounded-2xl p-6 flex flex-col justify-between" data-category="in-progress" data-project-id="vendor-stock">
+          <article class="project-card lg:col-span-6 rounded-2xl p-6 sm:p-7 flex flex-col justify-between" data-category="in-progress" data-project-id="vendor-stock">
             <div>
               <div class="flex items-center justify-between gap-3 mb-4">
-                <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 font-mono text-xs font-semibold">In Progress</span>
+                <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 font-mono text-xs font-semibold">In Progress</span>
                 <span class="text-xs font-mono text-slate-400">06</span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Vendor Stock Mobile App</h3>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Vendor Stock Mobile App</h3>
               <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 A mobile application for vendors to enter and manage stock information, currently in active development.
               </p>
             </div>
-            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <div class="mt-5 pt-4 border-t border-[var(--border-subtle)]">
               <div class="flex flex-wrap gap-1.5 mb-4">
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">Expo</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">React Native</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-medium">TypeScript</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">Expo</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">React Native</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-mono text-[11px] font-medium">TypeScript</span>
               </div>
-              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              <button type="button" class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-[#e11d48] dark:text-[#fb7185] hover:underline">
                 <span>View Details</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -610,21 +639,28 @@
       </div>
     </section>
 
-    <!-- Currently Learning Section -->
-    <section id="learning" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+    <!-- 04 / Currently Learning Ledger -->
+    <section id="learning" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-6xl mx-auto">
-        <div class="mb-10">
-          <p class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Continuous Growth</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Currently Learning</h2>
-          <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base">Areas I am actively studying and refining in my daily practice.</p>
+        <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
+          <div>
+            <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[#7c3aed] dark:text-[#a78bfa] mb-2">04 / Continuous Growth</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Currently Learning</h2>
+          </div>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-md">
+            Areas I am actively studying and refining in my daily engineering practice.
+          </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Learning Card 1 -->
-          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <span class="inline-block font-mono text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-md mb-4">01 / Architecture</span>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">Repository Pattern</h3>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs font-semibold text-[#e11d48] dark:text-[#fb7185] uppercase tracking-wider">Architecture</span>
+                <span class="font-display text-3xl font-bold text-rose-100 dark:text-white/10">01</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">Repository Pattern</h3>
               <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Writing cleaner, more maintainable data-access code with the Repository Pattern to decouple business logic from ADO.NET queries.
               </p>
@@ -632,10 +668,13 @@
           </div>
 
           <!-- Learning Card 2 -->
-          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <span class="inline-block font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 rounded-md mb-4">02 / Interactivity</span>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">jQuery &amp; AJAX</h3>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs font-semibold text-[#7c3aed] dark:text-[#a78bfa] uppercase tracking-wider">Interactivity</span>
+                <span class="font-display text-3xl font-bold text-rose-100 dark:text-white/10">02</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">jQuery &amp; AJAX</h3>
               <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Making web pages more responsive and interactive with asynchronous partial updates, dynamic forms, and seamless JSON endpoints.
               </p>
@@ -643,12 +682,15 @@
           </div>
 
           <!-- Learning Card 3 -->
-          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <span class="inline-block font-mono text-xs font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2.5 py-1 rounded-md mb-4">03 / Database Querying</span>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">Advanced SQL Queries</h3>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Database Querying</span>
+                <span class="font-display text-3xl font-bold text-rose-100 dark:text-white/10">03</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">Advanced SQL Queries</h3>
               <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Getting stronger with multi-table SQL joins, <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-800 dark:text-slate-200">GROUP BY</code> aggregations, and subqueries for accurate reporting.
+                Getting stronger with multi-table SQL joins, <code class="font-mono text-xs bg-slate-100 dark:bg-white/10 px-1.5 py-0.5 rounded text-slate-800 dark:text-slate-200">GROUP BY</code> aggregations, and subqueries for accurate reporting.
               </p>
             </div>
           </div>
@@ -656,25 +698,25 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 text-white">
+    <!-- 05 / Contact Studio Section -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 text-white">
       <div class="max-w-6xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
           <!-- Left Info & Direct Details -->
           <div class="lg:col-span-6 space-y-6">
             <div>
-              <p class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 mb-2">Let's Connect</p>
-              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Get in Touch</h2>
+              <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[#fb7185] mb-2">05 / Let's Connect</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-4">Get in Touch</h2>
               <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
                 I'm open to entry-level .NET &amp; SQL developer roles, internships, and conversations around backend architecture and database design.
               </p>
             </div>
 
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-5 backdrop-blur-md">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-5">
               <!-- Location -->
               <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-white/10 text-blue-400 flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-white/10 text-[#fb7185] flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -688,60 +730,40 @@
 
               <!-- GitHub -->
               <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-white/10 text-blue-400 flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-white/10 text-[#fb7185] flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
                   </svg>
                 </div>
                 <div class="min-w-0">
                   <p class="text-xs text-slate-400 font-medium">GitHub</p>
-                  <a href="https://github.com/vasanthayyappan2002-maker" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-semibold text-white hover:text-blue-400 transition-colors truncate block">
+                  <a href="https://github.com/vasanthayyappan2002-maker" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-semibold text-white hover:text-[#fb7185] transition-colors truncate block">
                     vasanthayyappan2002-maker
                   </a>
                 </div>
               </div>
 
-              <!-- Email + Copy Button -->
-              <div class="flex items-center justify-between gap-3 pt-1">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <div class="w-10 h-10 rounded-xl bg-white/10 text-blue-400 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div class="min-w-0">
-                    <p class="text-xs text-slate-400 font-medium">Email</p>
-                    <a href="mailto:Vasasnthayyappan2002@gmail.com" class="text-sm font-semibold text-white hover:text-blue-400 transition-colors truncate block">
-                      Vasasnthayyappan2002@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <button id="copy-email-btn" type="button" title="Copy email address" class="shrink-0 px-3 py-2 rounded-lg bg-white/10 hover:bg-blue-600 text-xs font-mono font-medium text-white transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400">
-                  Copy
-                </button>
+              <!-- Email + Sakuga Impact Copy Pill -->
+              <div class="pt-2">
+                <p class="text-xs text-slate-400 font-medium mb-2">Email (click to copy with impact VFX)</p>
+                <sakuga-copy id="sakuga-copy-email" value="Vasasnthayyappan2002@gmail.com"></sakuga-copy>
               </div>
             </div>
           </div>
 
           <!-- Right Quick Mailto Composer -->
           <div class="lg:col-span-6">
-            <form id="quick-contact-form" class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4 backdrop-blur-md">
-              <h3 class="text-lg font-bold text-white">Send a Quick Message</h3>
+            <form id="quick-contact-form" class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4">
+              <h3 class="font-display text-lg font-bold text-white">Send a Quick Message</h3>
               <div>
                 <label for="contact-subject" class="block text-xs font-mono text-slate-300 mb-1.5">Subject</label>
-                <input id="contact-subject" type="text" required placeholder="e.g., .NET Developer Opportunity" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                <input id="contact-subject" type="text" required placeholder="e.g., .NET Developer Opportunity" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0a14]/80 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#fb7185]" />
               </div>
               <div>
                 <label for="contact-message" class="block text-xs font-mono text-slate-300 mb-1.5">Message</label>
-                <textarea id="contact-message" rows="4" required placeholder="Hi Vasanth, I'd like to connect regarding..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                <textarea id="contact-message" rows="4" required placeholder="Hi Vasanth, I'd like to connect regarding..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0a14]/80 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#fb7185] resize-none"></textarea>
               </div>
-              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors shadow-lg shadow-blue-600/25">
-                <span>Open in Email App</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
+              <sakuga-button id="contact-submit-btn" type="submit">Open in Email App</sakuga-button>
             </form>
           </div>
 
@@ -751,24 +773,24 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-400 py-8 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+  <footer class="bg-[#08060d] text-slate-400 py-8 px-4 sm:px-6 lg:px-8 border-t border-white/10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-      <p>&copy; <span id="year"></span> Vasanth Ayappan. Built with clean HTML, CSS &amp; JavaScript.</p>
+      <p>&copy; <span id="year"></span> Vasanth Ayappan. Engineered with clean HTML, CSS &amp; JS.</p>
       <p class="font-mono text-slate-500">Chennai, India</p>
     </div>
   </footer>
 
   <!-- Project Detail Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-6 sm:p-7 shadow-2xl">
-      <button id="modal-close-btn" type="button" aria-label="Close project details" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0d0a14]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#151021] border border-[var(--border-subtle)] p-6 sm:p-7 shadow-2xl">
+      <button id="modal-close-btn" type="button" aria-label="Close project details" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-rose-50 dark:hover:bg-white/10 transition-colors">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
-      <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-mono text-xs font-semibold mb-3"></span>
-      <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-3"></h3>
+      <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/70 text-[#e11d48] dark:text-rose-300 font-mono text-xs font-semibold mb-3"></span>
+      <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-3"></h3>
       <p id="modal-description" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5"></p>
 
       <div class="mb-5">
@@ -783,12 +805,7 @@
     </div>
   </div>
 
-  <!-- Toast Notification for Copy Feedback -->
-  <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-800 text-white text-sm font-medium shadow-lg border border-slate-700">
-    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-    <span>Email copied to clipboard!</span>
-  </div>
+  <!-- Sakuga Toast Notification for Copy Feedback -->
+  <sakuga-toast id="sakuga-toast" duration="2.8" message="Email copied to clipboard!" style="position: fixed; left: 24px; bottom: 24px; z-index: 60;"></sakuga-toast>
 </body>
 </html>
