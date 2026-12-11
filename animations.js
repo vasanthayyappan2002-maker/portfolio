@@ -148,15 +148,17 @@
       dot.classList.toggle('is-active', dot.getAttribute('data-section') === currentId);
     });
 
-    // Subtle cinematic hero depth parallax on desktop
+    // Subtle cinematic hero depth parallax on desktop (only while hero is near viewport)
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.innerWidth >= 1024) {
-      const heroProgress = Math.min(1, Math.max(0, scrollTop / 600));
-      if (heroLeft) {
-        heroLeft.style.transform = 'translate3d(0, ' + (heroProgress * 28).toFixed(1) + 'px, 0)';
-        heroLeft.style.opacity = (1 - heroProgress * 0.25).toFixed(3);
-      }
-      if (heroRight) {
-        heroRight.style.transform = 'translate3d(0, ' + (heroProgress * -22).toFixed(1) + 'px, 0)';
+      if (scrollTop < 750) {
+        const heroProgress = Math.min(1, Math.max(0, scrollTop / 600));
+        if (heroLeft) {
+          heroLeft.style.transform = 'translate3d(0, ' + (heroProgress * 24).toFixed(1) + 'px, 0)';
+          heroLeft.style.opacity = (1 - heroProgress * 0.22).toFixed(3);
+        }
+        if (heroRight) {
+          heroRight.style.transform = 'translate3d(0, ' + (heroProgress * -18).toFixed(1) + 'px, 0)';
+        }
       }
     } else {
       if (heroLeft) {
@@ -169,22 +171,18 @@
     }
   }
 
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
-  updateScrollUI();
-
-  // 4b. Cinematic Inertia Scroller (Lenis)
+  // 4b. Cinematic Inertia Scroller (Lenis) synced with rAF
   const reduceMotionPref = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lenis = null;
   if (!reduceMotionPref && typeof window.Lenis === 'function') {
     lenis = new window.Lenis({
-      duration: 1.15,
-      easing: function (t) {
-        return Math.min(1, 1.001 - Math.pow(2, -10 * t));
-      },
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.4
     });
+
+    lenis.on('scroll', updateScrollUI);
 
     function raf(time) {
       lenis.raf(time);
@@ -200,11 +198,23 @@
         const targetEl = document.querySelector(targetId);
         if (targetEl) {
           e.preventDefault();
-          lenis.scrollTo(targetEl, { offset: -68, duration: 1.2 });
+          lenis.scrollTo(targetEl, { offset: -68, duration: 1.1 });
         }
       });
     });
+  } else {
+    let scrollTicking = false;
+    window.addEventListener('scroll', function () {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(function () {
+          updateScrollUI();
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    }, { passive: true });
   }
+  updateScrollUI();
 
   // 5. Hero code window tabs
   const codeTabs = document.querySelectorAll('.code-tab');
@@ -460,24 +470,4 @@
     item.style.setProperty('--reveal-delay', (index % 3) * 65 + 'ms');
     revealObserver.observe(item);
   });
-
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!finePointer) return;
-
-  let animationFrame = null;
-  let pointerX = 0;
-  let pointerY = 0;
-
-  document.addEventListener('pointermove', function (event) {
-    pointerX = (event.clientX / window.innerWidth - 0.5) * 16;
-    pointerY = (event.clientY / window.innerHeight - 0.5) * 16;
-
-    if (animationFrame !== null) return;
-
-    animationFrame = window.requestAnimationFrame(function () {
-      document.body.style.setProperty('--ambient-x', pointerX.toFixed(1) + 'px');
-      document.body.style.setProperty('--ambient-y', pointerY.toFixed(1) + 'px');
-      animationFrame = null;
-    });
-  }, { passive: true });
 })();

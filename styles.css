@@ -37,21 +37,17 @@ body {
   transition: background-color 250ms ease, color 250ms ease;
 }
 
-/* Subtle ambient background mesh */
+/* Subtle ambient background mesh (static for 60fps smooth scrolling) */
 body::before {
   content: "";
   position: fixed;
-  inset: -15%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
     radial-gradient(ellipse at 14% 20%, rgba(59, 130, 246, 0.14), transparent 38%),
     radial-gradient(ellipse at 86% 24%, rgba(99, 102, 241, 0.12), transparent 36%),
     radial-gradient(ellipse at 52% 82%, rgba(14, 165, 233, 0.10), transparent 38%);
-  background-size: 135% 135%;
-  transform: translate3d(var(--ambient-x, 0px), var(--ambient-y, 0px), 0);
-  transition: transform 700ms ease-out;
-  will-change: background-position, transform;
 }
 
 html.dark body::before {
@@ -70,19 +66,19 @@ html.dark body::before {
   width: 0%;
   z-index: 60;
   background: linear-gradient(90deg, #2563eb, #6366f1, #0ea5e9);
-  transition: width 80ms linear;
+  will-change: width;
 }
 
-/* Sticky glassmorphic header */
+/* Sticky header */
 header.site-header {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.92);
   border-bottom: 1px solid var(--border-subtle);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 html.dark header.site-header {
-  background: rgba(11, 17, 32, 0.78);
+  background: rgba(11, 17, 32, 0.92);
 }
 
 .nav-link.is-active {
@@ -123,13 +119,11 @@ html.dark .hero-gradient-text {
   color: transparent;
 }
 
-/* Glass cards */
+/* Cards (no heavy backdrop-filter on scrolling cards for 60fps smoothness) */
 .glass-card {
-  background: var(--bg-surface);
+  background: var(--bg-surface-strong);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
@@ -143,11 +137,9 @@ html.dark .hero-gradient-text {
 .project-card {
   position: relative;
   overflow: hidden;
-  background: var(--bg-surface);
+  background: var(--bg-surface-strong);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, opacity 200ms ease;
 }
 
@@ -250,24 +242,6 @@ html.dark .chapter-dot.is-active .chapter-label {
 .js-reveal.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body::before {
-    animation: ambient-drift 26s ease-in-out infinite alternate;
-  }
-
-  @keyframes ambient-drift {
-    0% {
-      background-position: 0% 10%;
-    }
-    50% {
-      background-position: 100% 55%;
-    }
-    100% {
-      background-position: 20% 100%;
-    }
-  }
 }
 
 /* Preloader / Loading Screen */
